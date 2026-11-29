@@ -2,6 +2,7 @@ from typing import Any
 
 from ccflow import BaseModel
 from celery import Celery
+from kombu.utils.url import maybe_sanitize_url
 from pydantic import Field
 
 __all__ = (
@@ -24,6 +25,11 @@ class CeleryConfig(BaseModel):
     worker_concurrency: int | None = None
     task_always_eager: bool = Field(default=False, description="If True, tasks execute locally without a broker")
     task_eager_propagates: bool = Field(default=True, description="If True, eager tasks propagate exceptions")
+
+    def __repr_args__(self):
+        # Broker and backend URLs can embed passwords; mask them wherever the config is printed or logged.
+        for name, value in super().__repr_args__():
+            yield name, maybe_sanitize_url(value) if name in ("broker_url", "result_backend") else value
 
 
 class CeleryApp(BaseModel):
