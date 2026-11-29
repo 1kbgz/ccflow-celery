@@ -87,6 +87,9 @@ Module Contents
       :type:  bool
 
 
+   .. py:method:: __repr_args__()
+
+
 .. py:class:: CeleryApp(/, **data: Any)
 
    Bases: :py:obj:`ccflow.BaseModel`

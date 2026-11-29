@@ -20,6 +20,7 @@ Functions
 
    test_config.test_packaged_evaluator_configs_instantiate
    test_config.test_broker_urls_read_ccflow_celery_env
+   test_config.test_celery_config_repr_masks_url_passwords
 
 
 Module Contents
@@ -32,4 +33,6 @@ Module Contents
 .. py:function:: test_packaged_evaluator_configs_instantiate(name)
 
 .. py:function:: test_broker_urls_read_ccflow_celery_env(monkeypatch)
+
+.. py:function:: test_celery_config_repr_masks_url_passwords()
 

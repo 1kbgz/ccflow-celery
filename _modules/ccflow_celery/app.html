@@ -598,6 +598,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">ccflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Celery</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kombu.utils.url</span><span class="w"> </span><span class="kn">import</span> <span class="n">maybe_sanitize_url</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span>
@@ -621,7 +622,15 @@ window.runMermaid = runMermaid;</script>
     <span class="n">task_routes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">worker_concurrency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">task_always_eager</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"If True, tasks execute locally without a broker"</span><span class="p">)</span>
-    <span class="n">task_eager_propagates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"If True, eager tasks propagate exceptions"</span><span class="p">)</span></div>
+    <span class="n">task_eager_propagates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"If True, eager tasks propagate exceptions"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="CeleryConfig.__repr_args__">
+<a class="viewcode-back" href="../../autoapi/ccflow_celery/app/index.html#ccflow_celery.app.CeleryConfig.__repr_args__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__repr_args__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Broker and backend URLs can embed passwords; mask them wherever the config is printed or logged.</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__repr_args__</span><span class="p">():</span>
+            <span class="k">yield</span> <span class="n">name</span><span class="p">,</span> <span class="n">maybe_sanitize_url</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"broker_url"</span><span class="p">,</span> <span class="s2">"result_backend"</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span></div>
+</div>
 
 
 
