@@ -42,6 +42,7 @@ develop = [
     "check-dist",
     "codespell",
     "hatchling",
+    "hydra-core",
     "mdformat",
     "mdformat-myst",
     "mdformat-tables>=1",
